@@ -1,0 +1,338 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>System One Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500&display=swap">
+<style>
+/* Layout: a working review desk. Summary strip, then a chart of every item, then a list and a reading pane side by side. */
+:root {
+  --bg: #f3f5f7; --surface: #fbfcfd; --sunk: #e9edf1; --line: #d7dde3;
+  --ink: #111820; --ink-2: #48525d; --ink-3: #6d7782;
+  --focus: #1f5fb4; --wrong: #c23a3a;
+  --laya: #1baf7a; --nimble: #eb6834; --jev: #2a78d6;
+  --seq: #2a78d6;
+  --display: "Newsreader", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111316; --surface: #16181b; --sunk: #1e2226; --line: #2c3238;
+  --ink: #eef1f4; --ink-2: #b5bec7; --ink-3: #8a949e;
+  --focus: #7fb0f0; --wrong: #ef7a7a;
+  --laya: #199e70; --nimble: #d95926; --jev: #3987e5; --seq: #3987e5;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #111316; --surface: #16181b; --sunk: #1e2226; --line: #2c3238;
+  --ink: #eef1f4; --ink-2: #b5bec7; --ink-3: #8a949e;
+  --focus: #7fb0f0; --wrong: #ef7a7a;
+  --laya: #199e70; --nimble: #d95926; --jev: #3987e5; --seq: #3987e5;
+  color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--sans); }
+.wrap { max-width: 1320px; margin: 0 auto; padding-inline: 16px; padding-block: 20px 48px; display: grid; gap: 16px; }
+header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; }
+h1 { font: 500 28px/1.1 var(--display); margin: 0; text-wrap: balance; }
+h2 { font: 600 12px/1.2 var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); margin: 0; }
+.prov { color: var(--ink-3); font: 12px var(--mono); }
+.tabs, .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.round { font: 600 11px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); margin-inline: 6px 2px; }
+.round:first-child { margin-left: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.tab, .chip { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 5px 11px; }
+.tab[aria-selected="true"], .chip[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.chip .n { font: 11px var(--mono); opacity: .75; margin-left: 4px; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; min-width: 0; }
+.q { font: 500 17px/1.35 var(--display); margin: 6px 0 2px; }
+.crit { color: var(--ink-2); font-size: 13px; }
+
+.tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.tile { display: grid; gap: 4px; }
+.tile .who { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.sw { width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.tile .big { font: 500 30px/1 var(--mono); font-variant-numeric: tabular-nums; }
+.tile .sub { color: var(--ink-2); font: 12px var(--mono); }
+.chance { color: var(--ink-3); font-size: 12px; }
+
+#strip svg { display: block; max-width: 100%; }
+#strip text { fill: var(--ink-2); font: 11px var(--sans); }
+#strip .lane-lbl { fill: var(--ink-3); }
+#strip .sys-lbl { fill: var(--ink); font-weight: 600; font-size: 12px; }
+#strip .axis { stroke: var(--line); }
+#strip .mid { stroke: var(--ink-3); stroke-dasharray: 3 3; }
+#strip circle { stroke: var(--surface); stroke-width: 1; cursor: pointer; }
+#strip circle.sel { stroke: var(--ink); stroke-width: 2; }
+
+.review { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+input[type=search] { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; min-width: 0; width: 200px; }
+.scroll { overflow: auto; max-height: 560px; border-top: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th { position: sticky; top: 0; background: var(--surface); text-align: right; font: 600 11px var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); padding: 7px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th button { background: none; border: 0; padding: 0; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; }
+td { padding: 5px 8px; border-bottom: 1px solid var(--sunk); text-align: right; font: 12.5px var(--mono); white-space: nowrap; }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--sunk); }
+tbody tr[aria-selected="true"] { background: var(--sunk); box-shadow: inset 3px 0 0 var(--ink); }
+.x { color: var(--wrong); font-weight: 500; }
+.dim { color: var(--ink-3); }
+
+.detail { position: sticky; top: 12px; display: grid; gap: 12px; }
+.detail .id { font: 500 15px var(--mono); }
+.gauges { display: grid; gap: 6px; }
+.g { display: grid; grid-template-columns: 70px 1fr 58px; gap: 8px; align-items: center; font-size: 12.5px; }
+.g .bar { position: relative; height: 10px; background: var(--sunk); border-radius: 3px; }
+.g .bar i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
+.g .bar b { position: absolute; left: 50%; top: -3px; bottom: -3px; border-left: 1px dashed var(--ink-3); }
+.g .v { font: 12.5px var(--mono); text-align: right; }
+.field h3 { font: 600 11px var(--mono); color: var(--ink-3); margin: 0 0 4px; }
+.field div { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13.5px; line-height: 1.55; max-width: 72ch; }
+.long { max-height: 320px; overflow: auto; padding-right: 6px; }
+.empty { color: var(--ink-3); }
+
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.note { color: var(--ink-2); font-size: 13px; max-width: 80ch; }
+.hbars { display: grid; gap: 10px; margin-top: 10px; }
+.hb { display: grid; grid-template-columns: 130px 1fr; gap: 10px; align-items: center; }
+.hb .pair { display: grid; gap: 3px; }
+.hb .row { display: grid; grid-template-columns: 1fr 64px; gap: 6px; align-items: center; font: 12px var(--mono); }
+.hb .row i { display: block; height: 9px; border-radius: 0 3px 3px 0; min-width: 2px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--ink-2); margin-top: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.mat { border-collapse: separate; border-spacing: 2px; width: auto; margin-top: 10px; }
+.mat th { position: static; background: none; border: 0; text-transform: none; letter-spacing: 0; font-size: 12px; white-space: normal; }
+.mat td { border: 0; text-align: center; border-radius: 4px; padding: 10px 12px; min-width: 88px; }
+.mat td small { display: block; font-size: 11px; opacity: .8; }
+.tbl-wrap { overflow-x: auto; }
+
+#tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--surface); font: 12px/1.4 var(--mono); padding: 6px 8px; border-radius: 5px; z-index: 10; max-width: 260px; }
+@media (max-width: 860px) {
+  .review, .grid2 { grid-template-columns: minmax(0, 1fr); }
+  .detail { position: static; }
+  .tiles { grid-template-columns: minmax(0, 1fr); }
+  .hb { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) { tbody tr { transition: background .1s; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>System One Review</h1>
+    <div class="prov" id="prov"></div>
+  </header>
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+
+  <section id="bench" class="wrap" style="padding:0">
+    <div class="panel">
+      <h2>Question sent to every system <span class="prov" id="qv"></span></h2>
+      <p class="q" id="q"></p>
+      <div class="crit" id="crit"></div>
+    </div>
+    <div class="tiles" id="tiles"></div>
+    <div class="panel" id="strip">
+      <h2>Probability of yes, every item</h2>
+      <p class="chance">Each dot is one item. Items whose gold answer is yes should sit right of the dashed 0.5 line; items whose gold answer is no should sit left. Click a dot to read the item.</p>
+      <div id="stripsvg"></div>
+    </div>
+    <div class="review">
+      <div class="panel">
+        <div class="tools">
+          <div class="chips" id="filters"></div>
+          <input type="search" id="search" placeholder="Search item text or id" aria-label="Search items">
+        </div>
+        <div class="scroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+        <p class="chance" id="count"></p>
+      </div>
+      <div class="panel detail" id="detail"></div>
+    </div>
+  </section>
+
+  <section id="elig" class="wrap" style="padding:0" hidden>
+    <div class="panel">
+      <h2>Oncology exclusion criteria, ClinicalTrials.gov 2008–2024</h2>
+      <p class="note" id="elig-intro"></p>
+      <p class="note"><strong>Blind marking:</strong> this page shows totals only. Labels for individual criteria stay hidden so the 74-item sheet can be marked without seeing any model's answer.</p>
+    </div>
+    <div class="grid2">
+      <div class="panel">
+        <h2>How each system labelled the criteria</h2>
+        <div class="hbars" id="mix"></div>
+        <div class="legend" id="mixleg"></div>
+      </div>
+      <div class="panel">
+        <h2>Where the two systems agree</h2>
+        <p class="chance">Rows: small local model. Columns: hosted Jev. Shading scales with the number of criteria.</p>
+        <div class="tbl-wrap"><table class="mat" id="mat"></table></div>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>Share of trials excluding the condition, before and after the 2017 guidance</h2>
+      <p class="chance">Yearly share of trials that address the topic, averaged over 2008–2016 and 2019–2024. Descriptive; no trend test was pre-specified. One trial can count as both outright and conditional.</p>
+      <div class="tbl-wrap"><table id="trend"></table></div>
+    </div>
+  </section>
+</div>
+<div id="tip" hidden></div>
+
+<script>
+const D = /*DATA*/null;
+const SYS = ["laya", "nimble", "jev"];
+const NAME = {laya: "laya-mlx", nimble: "Nimble-9B", jev: "Jev"};
+const SET_NAME = {sara: "SARA tax statutes", contract_nli: "ContractNLI clauses", pubmedqa: "PubMedQA abstracts", injection: "Prompt injection",
+  openfda: "FDA recalls 2026", wcb_stance: "Central-bank stance", wcb_forward: "Central-bank outlook", privacy_qa: "Privacy QA",
+  privacy_entailment: "Privacy entailment", opp_third_party: "Third-party sharing", opp_retention: "Data retention", insurance: "Insurance coverage", phee: "Drug effects (PHEE)"};
+const MAXROWS = 400;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const fmt = v => v == null ? "–" : v.toFixed(2);
+const pct = v => (100 * v).toFixed(1) + "%";
+const wrong = (p, g) => p != null && g != null && ((p > .5 ? 1 : 0) !== g);
+const store = {get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+               set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }};
+
+let state = {tab: store.get("tab") || "sara", filter: "all", q: "", sort: ["id", 1], sel: null};
+
+$("#prov").textContent = `questions ${D.questions_version} · generated ${D.generated}`;
+const TABS = [...D.rounds["1"], "elig", ...D.rounds["2"]];
+const tabBtn = t => `<button class="tab" role="tab" data-t="${t}">${t === "elig" ? "Eligibility criteria" : SET_NAME[t]}</button>`;
+$("#tabs").innerHTML = `<span class="round">Round 1</span>${D.rounds["1"].map(tabBtn).join("")}${tabBtn("elig")}<span class="round">Round 2</span>${D.rounds["2"].map(tabBtn).join("")}`;
+$("#tabs").onclick = e => { const b = e.target.closest("button"); if (b) { state = {...state, tab: b.dataset.t, filter: "all", sel: null}; store.set("tab", state.tab); render(); } };
+
+const tip = $("#tip");
+function showTip(e, html) { tip.innerHTML = html; tip.hidden = false;
+  const x = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8), y = e.clientY + 14;
+  tip.style.left = x + "px"; tip.style.top = (y + tip.offsetHeight > innerHeight ? e.clientY - tip.offsetHeight - 10 : y) + "px"; }
+const hideTip = () => tip.hidden = true;
+
+function filters(set) {
+  const it = set.items;
+  const f = [
+    ["all", "All items", () => true],
+    ["jev_wrong", "Jev wrong", x => wrong(x.jev, x.gold)],
+    ["nimble_wrong", "Nimble wrong", x => wrong(x.nimble, x.gold)],
+    ["laya_wrong", "laya wrong", x => wrong(x.laya, x.gold)],
+    ["disagree", "Nimble ≠ Jev", x => x.nimble != null && x.jev != null && (x.nimble > .5) !== (x.jev > .5)],
+    ["flip", "Jev flips on repeat", x => x.jev_repeat != null && (x.jev > .5) !== (x.jev_repeat > .5)],
+  ];
+  if (it.some(x => x.gold == null)) f.push(["maybe", "No yes/no gold", x => x.gold == null]);
+  return f.map(([k, l, fn]) => ({k, l, fn, n: it.filter(fn).length}));
+}
+
+function render() {
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", b.dataset.t === state.tab));
+  const isE = state.tab === "elig";
+  $("#bench").hidden = isE; $("#elig").hidden = !isE;
+  if (isE) return renderElig();
+  const set = D.sets[state.tab];
+  $("#q").textContent = set.question.instructions;
+  $("#qv").textContent = `question version ${set.questions_version}`;
+  $("#crit").innerHTML = `<b>Yes:</b> ${esc(set.question.criteria.true)}<br><b>No:</b> ${esc(set.question.criteria.false)}`;
+  $("#tiles").innerHTML = SYS.map(s => { const m = set.summary[s];
+    return `<div class="panel tile"><div class="who"><span class="sw" style="background:var(--${s})"></span>${NAME[s]}</div>
+      <div class="big">${m.auroc.toFixed(2)}</div>
+      <div class="sub">separation (AUROC) · accuracy ${pct(m.accuracy)} · says yes ${pct(m.says_yes)} · n ${m.n}</div></div>`; }).join("");
+  renderStrip(set); renderTable(set); renderDetail(set);
+}
+
+function hash(s) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return ((h >>> 0) % 1000) / 1000; }
+
+function renderStrip(set) {
+  const W = Math.max(320, $("#stripsvg").clientWidth || 900), L = 100, R = 16, laneH = 30, gap = 16;
+  const lanes = [["yes", 1], ["no", 0]]; if (set.items.some(x => x.gold == null)) lanes.push(["none", null]);
+  const blockH = lanes.length * laneH + 10, H = SYS.length * (blockH + gap) + 26;
+  const x = p => L + p * (W - L - R);
+  let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Probability of yes for every item, by system and gold answer">`;
+  SYS.forEach((sys, si) => {
+    const top = si * (blockH + gap);
+    s += `<text class="sys-lbl" x="0" y="${top + 12}">${NAME[sys]}</text>`;
+    lanes.forEach(([lbl, g], li) => {
+      const y0 = top + li * laneH + 4;
+      s += `<text class="lane-lbl" x="0" y="${y0 + laneH / 2 + 12}">gold ${lbl}</text>`;
+      s += `<line class="axis" x1="${L}" x2="${W - R}" y1="${y0 + laneH}" y2="${y0 + laneH}"/>`;
+      for (const it of set.items) { if (it.gold !== g || it[sys] == null) continue;
+        const cy = y0 + 4 + hash(it.id + sys) * (laneH - 8);
+        s += `<circle data-id="${it.id}" data-s="${sys}" cx="${x(it[sys]).toFixed(1)}" cy="${cy.toFixed(1)}" r="4" fill="var(--${sys})" fill-opacity=".6"${it.id === state.sel ? ' class="sel"' : ""}/>`; }
+    });
+  });
+  s += `<line class="mid" x1="${x(.5)}" x2="${x(.5)}" y1="0" y2="${H - 22}"/>`;
+  [0, .25, .5, .75, 1].forEach(t => s += `<text x="${x(t)}" y="${H - 6}" text-anchor="${t === 0 ? "start" : t === 1 ? "end" : "middle"}">${t}</text>`);
+  $("#stripsvg").innerHTML = s + "</svg>";
+  const svg = $("#stripsvg svg"), byId = Object.fromEntries(set.items.map(i => [i.id, i]));
+  svg.onmousemove = e => { const c = e.target.closest("circle"); if (!c) return hideTip();
+    const it = byId[c.dataset.id]; showTip(e, `${esc(it.id)} · gold ${it.gold == null ? "none" : it.gold ? "yes" : "no"}<br>${NAME[c.dataset.s]} ${fmt(it[c.dataset.s])}`); };
+  svg.onmouseleave = hideTip;
+  svg.onclick = e => { const c = e.target.closest("circle"); if (c) select(c.dataset.id, true); };
+}
+
+function visible(set) {
+  const fn = filters(set).find(f => f.k === state.filter).fn, q = state.q.toLowerCase();
+  let it = set.items.filter(fn);
+  if (q) it = it.filter(x => x.id.toLowerCase().includes(q) || Object.values(x.state).some(v => String(v).toLowerCase().includes(q)));
+  const [k, d] = state.sort;
+  return it.slice().sort((a, b) => { if (k === "id") return a.id.localeCompare(b.id, undefined, {numeric: true}) * d;
+    const va = a[k] ?? -1, vb = b[k] ?? -1; return (va > vb ? 1 : va < vb ? -1 : 0) * d; });
+}
+
+function renderTable(set) {
+  $("#filters").innerHTML = filters(set).map(f => `<button class="chip" aria-pressed="${f.k === state.filter}" data-f="${f.k}">${f.l}<span class="n">${f.n}</span></button>`).join("");
+  $("#filters").onclick = e => { const b = e.target.closest("button"); if (b) { state.filter = b.dataset.f; renderTable(set); } };
+  const cols = [["id", "Item"], ["gold", "Gold"], ["laya", "laya"], ["nimble", "Nimble"], ["jev", "Jev"], ["jev_repeat", "Jev again"]];
+  $("#thead").innerHTML = "<tr>" + cols.map(([k, l]) => `<th><button data-k="${k}">${l}${state.sort[0] === k ? (state.sort[1] > 0 ? " ▲" : " ▼") : ""}</button></th>`).join("") + "</tr>";
+  $("#thead").onclick = e => { const b = e.target.closest("button"); if (!b) return; const k = b.dataset.k;
+    state.sort = [k, state.sort[0] === k ? -state.sort[1] : (k === "id" ? 1 : -1)]; renderTable(set); };
+  const it = visible(set);
+  const cell = (x, k) => { const v = x[k]; if (v == null) return `<td class="dim">–</td>`;
+    return wrong(v, x.gold) ? `<td><span class="x" title="wrong at 0.5">✕</span> ${fmt(v)}</td>` : `<td>${fmt(v)}</td>`; };
+  const shown = it.slice(0, MAXROWS);
+  $("#tbody").innerHTML = shown.map(x => `<tr data-id="${x.id}" aria-selected="${x.id === state.sel}"><td>${esc(x.id)}</td><td>${x.gold == null ? "none" : x.gold ? "yes" : "no"}</td>${cell(x, "laya")}${cell(x, "nimble")}${cell(x, "jev")}${cell(x, "jev_repeat")}</tr>`).join("");
+  $("#tbody").onclick = e => { const r = e.target.closest("tr"); if (r) select(r.dataset.id, false); };
+  $("#search").value = state.q;
+  $("#count").textContent = `${it.length} of ${set.items.length} items${it.length > MAXROWS ? `, first ${MAXROWS} listed; filter, sort or search to narrow` : ""}. ✕ marks a probability on the wrong side of 0.5.`;
+}
+
+function select(id, scroll) {
+  state.sel = id; const set = D.sets[state.tab];
+  document.querySelectorAll("#tbody tr").forEach(r => r.setAttribute("aria-selected", r.dataset.id === id));
+  document.querySelectorAll("#strip circle").forEach(c => c.classList.toggle("sel", c.dataset.id === id));
+  if (scroll) { const r = document.querySelector(`#tbody tr[data-id="${CSS.escape(id)}"]`);
+    if (r) r.scrollIntoView({block: "nearest"}); else { state.filter = "all"; state.q = ""; renderTable(set); } }
+  renderDetail(set);
+}
+
+function renderDetail(set) {
+  const x = set.items.find(i => i.id === state.sel);
+  if (!x) { $("#detail").innerHTML = `<h2>Item</h2><p class="empty">Pick a row or a dot to read the item and compare the three answers.</p>`; return; }
+  const g = (k, lbl, color) => x[k] == null ? "" : `<div class="g"><span>${lbl}</span><span class="bar"><i style="width:${100 * x[k]}%;background:var(--${color})"></i><b></b></span><span class="v">${wrong(x[k], x.gold) ? '<span class="x">✕</span> ' : ""}${fmt(x[k])}</span></div>`;
+  $("#detail").innerHTML = `<div><h2>Item</h2><div class="id">${esc(x.id)} · gold ${x.gold == null ? "none" : x.gold ? "yes" : "no"}</div></div>
+    <div class="gauges">${g("laya", "laya", "laya")}${g("nimble", "Nimble", "nimble")}${g("jev", "Jev", "jev")}${g("jev_repeat", "Jev again", "jev")}</div>
+    ${Object.entries(x.state).map(([k, v]) => `<div class="field"><h3>${esc(k)}</h3><div class="${String(v).length > 900 ? "long" : ""}">${esc(v)}</div></div>`).join("")}`;
+}
+
+function renderElig() {
+  const E = D.eligibility, J = SYS.filter(s => E.mix[s]);
+  $("#elig-intro").textContent = `${E.n.toLocaleString()} exclusion criteria mentioning hepatitis B/C, HIV, brain metastases or prior malignancy, each labelled by the small local model (the original 2026-09-21 run) and by hosted Jev with the same question.`;
+  const tot = s => E.mix[s].reduce((a, b) => a + b, 0), max = Math.max(...J.flatMap(s => E.mix[s].map(v => v / tot(s))));
+  $("#mix").innerHTML = E.labels.map((l, i) => `<div class="hb"><span>${l}</span><div class="pair">${J.map(s => { const v = E.mix[s][i] / tot(s);
+    return `<div class="row" data-tip="${NAME[s]}: ${E.mix[s][i].toLocaleString()} criteria (${pct(v)})"><i style="width:${100 * v / max}%;background:var(--${s})"></i><span>${pct(v)}</span></div>`; }).join("")}</div></div>`).join("");
+  $("#mixleg").innerHTML = J.map(s => `<span><span class="sw" style="background:var(--${s})"></span>${D.systems[s]}</span>`).join("");
+  $("#mix").onmousemove = e => { const r = e.target.closest("[data-tip]"); r ? showTip(e, esc(r.dataset.tip)) : hideTip(); };
+  $("#mix").onmouseleave = hideTip;
+  const A = E.agreement, all = A.flat().reduce((a, b) => a + b, 0), mx = Math.max(...A.flat());
+  const agree = A.reduce((a, r, i) => a + r[i], 0);
+  $("#mat").innerHTML = `<tr><th></th>${E.labels.map(l => `<th>${l}</th>`).join("")}</tr>` + A.map((r, i) => `<tr><th style="text-align:left">${E.labels[i]}</th>${r.map(v => { const f = v / mx;
+    return `<td style="background:color-mix(in oklab, var(--seq) ${Math.round(8 + 80 * f)}%, var(--surface));color:${f > .45 ? "#fff" : "var(--ink)"}">${v.toLocaleString()}<small>${pct(v / all)}</small></td>`; }).join("")}</tr>`).join("")
+    + `<tr><td colspan="4" style="text-align:left;background:none;padding:6px 2px;font-family:var(--sans)" class="chance">Same label on ${pct(agree / all)} of ${all.toLocaleString()} criteria.</td></tr>`;
+  const topics = Object.keys(E.trend.jev), arrow = (a, b) => `${a.toFixed(1)}% → ${b.toFixed(1)}%`;
+  $("#trend").innerHTML = `<thead><tr><th>Topic</th>${J.map(s => `<th>${NAME[s]} · outright</th><th>${NAME[s]} · conditional</th>`).join("")}</tr></thead><tbody>`
+    + topics.map(t => `<tr><td style="font-family:var(--sans)">${t}</td>${J.map(s => { const [wp, wq, cp, cq] = E.trend[s][t]; return `<td>${arrow(wp, wq)}</td><td>${arrow(cp, cq)}</td>`; }).join("")}</tr>`).join("") + "</tbody>";
+}
+
+$("#search").oninput = e => { state.q = e.target.value; renderTable(D.sets[state.tab]); };
+let rt, lastW = 0; new ResizeObserver(() => { const w = $("#stripsvg").clientWidth; if (!w || w === lastW) return; lastW = w;
+  clearTimeout(rt); rt = setTimeout(() => state.tab !== "elig" && renderStrip(D.sets[state.tab]), 100); }).observe($("#stripsvg"));
+if (!TABS.includes(state.tab)) state.tab = "sara";
+render();
+</script>

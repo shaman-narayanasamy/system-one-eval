@@ -1,0 +1,31 @@
+# rebuildable: environment, downloaded benchmarks, model outputs
+.venv/
+data/
+results/raw/
+.env
+__pycache__/
+*.pyc
+.DS_Store
+
+# stray artefacts: R and Quarto session files, logs, editor files
+Rplots.pdf
+.Rhistory
+.RData
+.Rproj.user/
+.quarto/
+.ipynb_checkpoints/
+*.log
+nohup.out
+*~
+*.swp
+.idea/
+.vscode/
+
+# rendered figures: rebuild with `quarto render figures/figures.qmd`
+figures/out/
+figures/figures.html
+figures/figures_files/
+
+# rebuilt by the code, never tracked: reports and tables (GitHub holds code only)
+results/
+supplementary/

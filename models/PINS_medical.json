@@ -1,0 +1,38 @@
+{
+  "lion-ai/MedDecider-4B": {
+    "revision": "570b37090c379ad722186a79a3432a31be463fc9",
+    "path": "~/system-one-eval-models/hf/models--lion-ai--MedDecider-4B/snapshots/570b37090c379ad722186a79a3432a31be463fc9"
+  },
+  "lion-ai/MedDecider-9B": {
+    "revision": "ec8a69da2cd96b2ddd2ff4e314ba9a40b71936c3",
+    "path": "~/system-one-eval-models/hf/models--lion-ai--MedDecider-9B/snapshots/ec8a69da2cd96b2ddd2ff4e314ba9a40b71936c3"
+  },
+  "lion-ai/MedDecider-27B": {
+    "revision": "c30e188118471138300c79f2f963cbdac530e658",
+    "path": "~/system-one-eval-models/hf/models--lion-ai--MedDecider-27B/snapshots/c30e188118471138300c79f2f963cbdac530e658"
+  },
+  "lion-ai/MedDecider-31B": {
+    "revision": "035f4543edf46202347515cda8201f1457b1d5fb",
+    "path": "~/system-one-eval-models/hf/models--lion-ai--MedDecider-31B/snapshots/035f4543edf46202347515cda8201f1457b1d5fb"
+  },
+  "lighteternal/biodecision-v2-4b": {
+    "revision": "181a2148dd6e8b815f220b2a090c27b6f69b4b9c",
+    "path": "~/system-one-eval-models/hf/models--lighteternal--biodecision-v2-4b/snapshots/181a2148dd6e8b815f220b2a090c27b6f69b4b9c"
+  },
+  "Qwen/Qwen3.5-4B": {
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "path": "~/system-one-eval-models/hf/models--Qwen--Qwen3.5-4B/snapshots/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+  },
+  "Qwen/Qwen3.5-9B": {
+    "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+    "path": "~/system-one-eval-models/hf/models--Qwen--Qwen3.5-9B/snapshots/c202236235762e1c871ad0ccb60c8ee5ba337b9a"
+  },
+  "Qwen/Qwen3.8-27B": {
+    "revision": "1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0",
+    "path": "~/system-one-eval-models/hf/models--Qwen--Qwen3.8-27B/snapshots/1d4bf0f2ff6012fd82039f2fa52739d0dd7c60c0"
+  },
+  "google/gemma-4-31B-it": {
+    "revision": "842da3794eaa0b77d5f08bae87a17459d91ff475",
+    "path": "~/system-one-eval-models/hf/models--google--gemma-4-31B-it/snapshots/842da3794eaa0b77d5f08bae87a17459d91ff475"
+  }
+}

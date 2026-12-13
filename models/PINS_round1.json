@@ -1,0 +1,22 @@
+{
+  "Cloudflare/clef-flash": {
+    "revision": "17f0b0ad64efb65d273590632833508766b2aae6",
+    "path": "~/system-one-eval-models/hf/models--Cloudflare--clef-flash/snapshots/17f0b0ad64efb65d273590632833508766b2aae6"
+  },
+  "Cloudflare/clef": {
+    "revision": "2f3de3dd85f379784083b0814d997ab627200f0c",
+    "path": "~/system-one-eval-models/hf/models--Cloudflare--clef/snapshots/2f3de3dd85f379784083b0814d997ab627200f0c"
+  },
+  "perplexity-ai/pplx-decider-v1.1-27b": {
+    "revision": "3b45dead91dfa6d95aad6b95764a606fab2bf7a6",
+    "path": "~/system-one-eval-models/hf/models--perplexity-ai--pplx-decider-v1.1-27b/snapshots/3b45dead91dfa6d95aad6b95764a606fab2bf7a6"
+  },
+  "jylin001206/InnerJev-27B-Full": {
+    "revision": "3f229c41d97e68c792aa0ebfce35e047db3a823e",
+    "path": "~/system-one-eval-models/hf/models--jylin001206--InnerJev-27B-Full/snapshots/3f229c41d97e68c792aa0ebfce35e047db3a823e"
+  },
+  "fastino/GLiNER2.5-Decide": {
+    "revision": "5a7adf72a23b4d311abae6ce050d7f0012bb3416",
+    "path": "~/system-one-eval-models/hf/models--fastino--GLiNER2.5-Decide/snapshots/5a7adf72a23b4d311abae6ce050d7f0012bb3416"
+  }
+}
