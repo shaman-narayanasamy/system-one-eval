@@ -1055,3 +1055,12 @@ branch is one commit of this tree, so the untracked files are not in its history
 
 **2026-12-13, code licence (no analysis or result changed).** SN chose the MIT licence for the code.
 `LICENSE` added and named at the end of the README; the data deposit keeps its own licence.
+
+**2026-12-13, code published to two private repositories (no analysis or result changed).** With SN's
+yes, the code-only snapshot (one commit, 0b44648, the tree of commit 1532d5b) was pushed as `main` to
+GitHub, `shaman-narayanasamy/system-one-eval`, which is the maintained copy, and to the University of
+Luxembourg GitLab, `uniluxembourg/Personalfolders/shaman.narayanasamy/system-one-eval`, a compliance
+copy for the LCSB pre-publication check that is not maintained. Both are private until SN makes them
+public with the preprint. The privacy audit of the snapshot flagged only the uni.lu commit e-mail,
+which SN chose to keep. No remote is configured in the local repository; both pushes used the URL
+directly.

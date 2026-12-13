@@ -1,8 +1,9 @@
 # system-one-eval
 
 Code of the study "Benchmarking hosted and local System One models on regulated and sensitive
-text". The data (raw model outputs, the article datasets and the human marks) are in a separate
-data deposit described in `DEPOSIT.md`; the supplementary tables are published with the paper.
+text". The data (raw model outputs, the article datasets and the human marks) are on Zenodo,
+https://doi.org/10.5281/zenodo.25160263 (CC BY 4.0; contents in `DEPOSIT.md`); the supplementary
+tables are published with the paper.
 The repository holds no data: every report and table is rebuilt by the code into `results/` and
 `supplementary/`, which git ignores.
 
