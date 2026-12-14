@@ -1064,3 +1064,8 @@ copy for the LCSB pre-publication check that is not maintained. Both are private
 public with the preprint. The privacy audit of the snapshot flagged only the uni.lu commit e-mail,
 which SN chose to keep. No remote is configured in the local repository; both pushes used the URL
 directly.
+
+**2026-12-14, README rewritten (no analysis or result changed).** At SN's request the README is now a
+short guide: what the study is, where code, data and tables live, how to rebuild the results and rerun
+the models, the layout, licence and citation. The headline numbers and the script tables were removed;
+the numbers are in the paper.
