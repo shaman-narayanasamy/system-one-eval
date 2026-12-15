@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it and the preprint."
+title: "system-one-eval: code for Benchmarking hosted and local System One models on regulated and sensitive text"
+authors:
+  - family-names: Narayanasamy
+    given-names: Shaman
+    orcid: "https://orcid.org/0000-0002-5793-6235"
+license: MIT
+repository-code: "https://github.com/shaman-narayanasamy/system-one-eval"
+preferred-citation:
+  type: article
+  title: "Benchmarking hosted and local System One models on regulated and sensitive text"
+  authors:
+    - family-names: Narayanasamy
+      given-names: Shaman
+      orcid: "https://orcid.org/0000-0002-5793-6235"
+  year: 2026
+  status: preprint
+  doi: "10.48550/arXiv.2612.22646"
+  url: "https://arxiv.org/abs/2612.22646"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.22646"

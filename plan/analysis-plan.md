@@ -1069,3 +1069,12 @@ directly.
 short guide: what the study is, where code, data and tables live, how to rebuild the results and rerun
 the models, the layout, licence and citation. The headline numbers and the script tables were removed;
 the numbers are in the paper.
+
+**2026-12-14, install steps and citation file (no analysis or result changed).** Ahead of the LCSB
+code check, which asks the README to say how to install and run the code, the README gains an Install
+section (Python 3.12 environment from `requirements.lock.txt`, the R packages of the figures, `.env`),
+and `CITATION.cff` names the code and the preprint with SN's ORCID.
+
+**2026-12-15, preprint citation (no analysis or result changed).** The preprint is on arXiv
+(arXiv:2612.22646, DOI 10.48550/arXiv.2612.22646, v1 of 14 Dec 2026). The README citation and
+`CITATION.cff` now give the arXiv identifier and DOI.

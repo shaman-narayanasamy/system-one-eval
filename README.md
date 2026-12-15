@@ -22,10 +22,21 @@ before the first call, and every item was sent twice.
 The repository holds no data. The scripts write every report to `results/` and every table to
 `supplementary/`, and git ignores both.
 
+## Install
+
+The analysis needs Python 3.12. The figures need R and Quarto, with the R packages dplyr, tidyr,
+readr, forcats, ggplot2, ggrepel and patchwork.
+
+```bash
+git clone https://github.com/shaman-narayanasamy/system-one-eval.git && cd system-one-eval
+python3.12 -m venv .venv && .venv/bin/pip install -r requirements.lock.txt
+cp .env.example .env    # set SYSTEM_ONE_EVAL_DATA to the unpacked data deposit
+```
+
 ## Rebuild the results
 
-Unpack the Zenodo deposit, point the code at it and fetch the third-party benchmark files, as
-described in `DEPOSIT.md` and `DATA.md`. Then:
+Unpack the Zenodo deposit, point `SYSTEM_ONE_EVAL_DATA` in `.env` at it and fetch the third-party
+benchmark files, as described in `DEPOSIT.md` and `DATA.md`. Then:
 
 ```bash
 for v in v1 v2 v3; do
@@ -70,7 +81,7 @@ The code is released under the MIT licence. The data deposit is CC BY 4.0.
 If you use this code or data, please cite:
 
 Narayanasamy S. (2026). Benchmarking hosted and local System One models on regulated and sensitive
-text. Preprint.
+text. arXiv:2612.22646. https://doi.org/10.48550/arXiv.2612.22646
 
 Narayanasamy S. (2026). Data for "Benchmarking hosted and local System One models on regulated and
 sensitive text". Zenodo. https://doi.org/10.5281/zenodo.25160263
